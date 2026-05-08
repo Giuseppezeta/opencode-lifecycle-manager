@@ -1,0 +1,6 @@
+# Runtime-generated files — do not commit
+node_modules/
+*.context.json
+*.bak-*.json
+metrics.jsonl
+.lifecycle-quarantine/

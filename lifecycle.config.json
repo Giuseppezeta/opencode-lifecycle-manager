@@ -1,0 +1,51 @@
+// lifecycle-manager — configurazione plugin
+// Copia questo file in: <project-root>/.opencode/lifecycle.config.json
+// Riavvia OpenCode dopo ogni modifica.
+//
+// Documentazione completa: README.md nella cartella del plugin
+{
+
+  // Durata in minuti della finestra di cache del provider.
+  // Claude / DeepSeek standard = 5 | Claude extended cache = 60
+  "cacheTtlMinutes": 5,
+
+  // Turni minimi completati per accettare un restore con cache miss.
+  "depthThreshold": 8,
+
+  // Soglia di noise_score (media ponderata delle ultime sessioni) sopra cui
+  // il contesto viene messo in quarantena.
+  // Range: 0.0–1.0 | Alzato a 0.75 per compensare lo smoothing dello storico.
+  "noiseThreshold": 0.75,
+
+  // Numero massimo di messaggi salvati per agente (sliding window sugli ultimi N).
+  "maxMessages": 60,
+
+  // Quanti messaggi assistant scansionare per il marker [noise_ratio: X].
+  "selfReportScanWindow": 3,
+
+  // Dimensione della context window del modello in uso, in token.
+  // Claude Sonnet/Opus: 200000 | DeepSeek: 65536 | GPT-4o: 128000
+  // Impostare a 0 per disabilitare il controllo token.
+  "maxContextTokens": 100000,
+
+  // Frazione del token budget riservata al contesto ripristinato.
+  // Raccomandazione ACON (arXiv 2510.00615): 0.70
+  "tokenBudgetRatio": 0.70,
+
+  // Turni minimi per qualsiasi tipo di restore (default: 1).
+  // Alzare per richiedere più conoscenza accumulata prima di accettare un restore.
+  "minTurnsForRestore": 1,
+
+  // Numero di sessioni precedenti da includere nello storico noise (default: 5).
+  // Lo storico viene usato per calcolare il noiseScore con media ponderata
+  // esponenzialmente (peso 0.6 per le sessioni più vecchie).
+  "noiseHistorySize": 5,
+
+  // Giorni di retention per i file in quarantena (.bak-*.json).
+  "quarantineRetentionDays": 7,
+
+  // Dimensione massima del file metrics.jsonl in byte prima della rotation.
+  // Default: 5MB (5242880). Impostare a 0 per disabilitare la telemetria.
+  "metricsMaxBytes": 5242880
+
+}

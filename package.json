@@ -1,0 +1,46 @@
+{
+  "name": "opencode-lifecycle-manager",
+  "version": "1.0.0",
+  "description": "opencode plugin: cache-aware agent lifecycle manager that persists and restores session context",
+  "type": "module",
+  "main": "./lifecycle-manager.ts",
+  "exports": {
+    ".": "./lifecycle-manager.ts"
+  },
+  "files": [
+    "lifecycle-manager.ts",
+    "lifecycle.config.json",
+    "README.md",
+    "TUNING.md",
+    "TESTING.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "context-management",
+    "prompt-cache",
+    "session-lifecycle",
+    "llm",
+    "ai-agent"
+  ],
+  "author": "Giuseppe",
+  "license": "MIT",
+  "engines": {
+    "bun": ">=1.1.0"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": "*",
+    "@opencode-ai/sdk": "*"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.1.0",
+    "@opencode-ai/plugin": "*",
+    "@opencode-ai/sdk": "*",
+    "typescript": "^5.4.0"
+  }
+}
